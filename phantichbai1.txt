@@ -1,0 +1,83 @@
+Input
+Dữ liệu ban đầu
+cart_items = [
+    ["P001", "Dien thoai iPhone 15", 1, 25000000],
+    ["P002", "Op lung Silicon", 2, 150000]
+]
+Dữ liệu người dùng nhập
+Chức năng	Input
+1	Không cần nhập
+2	Mã SP (str), Tên SP (str), Số lượng (int), Đơn giá (int)
+3	Mã SP (str), Số lượng mới (int)
+4	Mã SP (str)
+5	Không cần nhập
+Output
+Chức năng 1
+
+Hiển thị:
+
+Ma SP    Ten SP                 So Luong    Don Gia
+---------------------------------------------------
+P001     Dien thoai iPhone 15   1           25000000
+P002     Op lung Silicon        2           150000
+
+Tong so luong: 3
+Tong tien: 25300000
+Đề xuất giải pháp
+Chức năng xem giỏ hàng
+Dùng vòng lặp for
+Tính:
+tong_so_luong += item[2]
+tong_tien += item[2] * item[3]
+Chức năng thêm sản phẩm
+
+Duyệt danh sách:
+
+for item in cart_items:
+
+Nếu mã đã tồn tại:
+
+item[2] += so_luong
+
+Nếu không tồn tại:
+
+cart_items.append([ma, ten, so_luong, don_gia])
+Chức năng cập nhật số lượng
+
+Tìm theo mã:
+
+if item[0] == ma:
+
+Cập nhật:
+
+item[2] = so_luong_moi
+Chức năng xóa sản phẩm
+
+Tìm sản phẩm:
+
+cart_items.remove(item)
+Validation
+Bẫy 1
+so_luong <= 0
+don_gia < 0
+
+=> Báo lỗi.
+
+Bẫy 2
+
+Không tìm thấy mã sản phẩm.
+
+print("Mã sản phẩm không tồn tại trong giỏ hàng.")
+Bẫy 3
+
+Người dùng nhập:
+
+a
+10
+@
+
+Sử dụng:
+
+try:
+    choice = int(input())
+except:
